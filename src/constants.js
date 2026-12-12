@@ -140,7 +140,7 @@
   const FLOW_CONFIG = {
     initialCharges: 1,
     maxCharges: 3,
-    stepsPerCharge: 4, // 25% por veículo que parte lotado (4 x 25% = 100%)
+    stepsPerCharge: 8, // 12,5% por veículo que parte lotado (8 embarques limpos seguidos = +1 carga)
   };
 
   LC.COLOR_KEYS = COLOR_KEYS;

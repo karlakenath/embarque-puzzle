@@ -187,10 +187,12 @@
     consumePowerup() {
       if (this.state && this.state.tacticalCharges > 0) {
         this.state.tacticalCharges--;
+        // Usar power-up interrompe o combo de Fluxo atual
+        this.state.flowProgress = 0;
         this.syncPowerupButtons();
         return true;
       }
-      this.showToast('Sem cargas — complete 4 embarques seguidos para recarregar');
+      this.showToast('Sem cargas — faça 8 embarques limpos seguidos para recarregar');
       sound.playBlocked();
       return false;
     }
@@ -491,7 +493,7 @@
         return;
       }
       if (!this.canAffordPowerup()) {
-        this.showToast('Sem cargas — complete 4 embarques seguidos para recarregar');
+        this.showToast('Sem cargas — faça 8 embarques limpos seguidos para recarregar');
         sound.playBlocked();
         return;
       }

@@ -421,11 +421,11 @@
       ctx.fillStyle = pulse > 0 ? '#F3D266' : 'rgba(152, 162, 179, 0.72)';
       ctx.fillText('FLUXO', padX, cy + 0.5);
 
-      // 4 segmentos de 25% cada
+      // 8 segmentos de 12,5% cada
       const barStartX = padX + 40;
       const chargesWidth = 86;
       const barAvailW = Math.max(80, w - padX * 2 - 40 - chargesWidth - 10);
-      const segGap = 4;
+      const segGap = 3;
       const segW = (barAvailW - segGap * (steps - 1)) / steps;
       const segH = 6;
       const segY = cy - segH * 0.5;
