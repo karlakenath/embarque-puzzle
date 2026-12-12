@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#171a21" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LAST CALL" />
+  <title>LAST CALL — Puzzle 2.5D</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <div class="stage-frame" id="stageFrame">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Minimalist Top Controls -->
+      <header class="hud-top" aria-label="Controles da fase">
+        <div class="hud-group">
+          <button class="icon-btn" id="btnPause" title="Menu de pausa" aria-label="Menu de pausa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Discreet Efficiency & Combo Strip -->
+      <div class="hud-metrics" aria-label="Eficiência e combo">
+        <span class="metric-pill" id="hudMoves">MOV 0</span>
+        <span class="metric-pill metric-streak hidden" id="hudStreak">STREAK ×2</span>
+      </div>
+
+      <!-- Subtle VIP Mode Banner -->
+      <div class="vip-banner hidden" id="vipBanner">
+        <span class="vip-dot"></span>
+        <span>DRONE VIP — Toque em qualquer veículo do pátio</span>
+        <button class="vip-cancel" id="btnCancelVip" aria-label="Cancelar VIP">✕</button>
+      </div>
+
+      <!-- Bottom Power-up Bar (Shared Tactical Charges) -->
+      <nav class="powerup-bar" aria-label="Power-ups táticos">
+        <button class="power-btn power-vip" id="btnPowerVip" title="Drone VIP: leva qualquer veículo à vaga VIP (1 carga)">
+          <svg class="power-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16"/><path d="M12 6v4"/><rect x="7" y="10" width="10" height="6" rx="3"/><path d="M9 19h6"/><path d="M10 16v3"/><path d="M14 16v3"/>
+          </svg>
+          <span class="power-label">VIP</span>
+        </button>
+
+        <button class="power-btn power-organize" id="btnPowerOrganize" title="Organizar: puxa passageiros da fila para veículos na doca (1 carga)">
+          <svg class="power-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 4v7a6 6 0 0 0 12 0V4"/><line x1="6" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="18" y2="8"/>
+          </svg>
+          <span class="power-label">Organizar</span>
+        </button>
+
+        <button class="power-btn power-shuffle" id="btnPowerShuffle" title="Embaralhar: reorganiza as cores dos veículos no pátio (1 carga)">
+          <svg class="power-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>
+          </svg>
+          <span class="power-label">Embaralhar</span>
+        </button>
+      </nav>
+
+      <!-- Subtle Toast Notification -->
+      <div class="toast hidden" id="toast"></div>
+
+      <!-- Overlay: Pause Menu -->
+      <section class="overlay hidden" id="overlayPause" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div class="modal-eyebrow">PAUSADO</div>
+          <h2 class="modal-title" id="pauseTitle">Fase 1</h2>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="pauseBest">0</span>
+              <span class="stat-label">Recorde</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="pauseCompleted">0</span>
+              <span class="stat-label">Concluídas</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="pauseLevel">1</span>
+              <span class="stat-label">Fase</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-primary" id="btnPauseResume">Continuar</button>
+            <button class="btn-secondary btn-sound-toggle" id="btnPauseMute">
+              <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+              <span id="muteLabel">Áudio: Ligado</span>
+            </button>
+            <button class="btn-secondary" id="btnPauseRestart">Reiniciar Fase</button>
+            <button class="btn-ghost" id="btnPauseReset">Resetar Progresso</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Overlay: Level Complete -->
+      <section class="overlay hidden" id="overlayWin" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div class="modal-eyebrow" id="winEyebrow">EMBARQUE CONCLUÍDO</div>
+          <h2 class="modal-title" id="winTitle">Fase 1</h2>
+          <div class="score-hero">
+            <div class="score-rank" id="winRank">S</div>
+            <div class="score-block">
+              <span class="score-number" id="winScore">1.250</span>
+              <span class="score-caption" id="winCaption">PONTUAÇÃO ESTRATÉGICA</span>
+            </div>
+          </div>
+          <div class="stats-grid stats-grid-4">
+            <div class="stat-item">
+              <span class="stat-value" id="statStreak">×4</span>
+              <span class="stat-label">Streak</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="statMoves">14</span>
+              <span class="stat-label">Movimentos</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="statPassengers">72</span>
+              <span class="stat-label">Embarques</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="statTime">0:42</span>
+              <span class="stat-label">Tempo</span>
+            </div>
+          </div>
+          <button class="btn-primary" id="btnContinue">Próxima Fase</button>
+        </div>
+      </section>
+
+      <!-- Overlay: Dock Full / Stuck -->
+      <section class="overlay hidden" id="overlayLose" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div class="modal-eyebrow eyebrow-warn">SEM VAGAS</div>
+          <h2 class="modal-title">Doca Lotada</h2>
+          <p class="modal-desc">Todas as vagas ativas estão ocupadas e nenhum veículo corresponde ao próximo passageiro da fila.</p>
+          <div class="modal-actions">
+            <button class="btn-gold hidden" id="btnLoseOrganize">Usar Carga: Organizar Fila</button>
+            <button class="btn-secondary hidden" id="btnLoseVip">Usar Carga: Drone VIP</button>
+            <button class="btn-primary" id="btnLoseRestart">Reiniciar Fase</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="./src/constants.js"></script>
+  <script src="./src/storage.js"></script>
+  <script src="./src/levelGenerator.js"></script>
+  <script src="./src/audio.js"></script>
+  <script src="./src/renderer.js"></script>
+  <script src="./src/game.js"></script>
+  <script src="./src/main.js"></script>
+</body>
+</html>
