@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lastcall-pwa-v5';
+const CACHE_NAME = 'lastcall-pwa-v6';
 
 const PRECACHE_ASSETS = [
   './',

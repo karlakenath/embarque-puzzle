@@ -125,7 +125,7 @@
       this.syncAudioUi();
       this.syncPersistenceUi();
       this.handleResize();
-      this.loadLevel(this.levelNumber, false);
+      this.loadLevel(this.levelNumber, false, true);
       this.startLoop();
 
       requestAnimationFrame(() => this.handleResize());
@@ -143,13 +143,29 @@
       if (this.ui.muteLabel) {
         this.ui.muteLabel.textContent = muted ? 'Áudio: Mutado' : 'Áudio: Ligado';
       }
+      if (this.ui.menuIconSoundOn) this.ui.menuIconSoundOn.classList.toggle('hidden', muted);
+      if (this.ui.menuIconSoundOff) this.ui.menuIconSoundOff.classList.toggle('hidden', !muted);
+      if (this.ui.menuMuteLabel) {
+        this.ui.menuMuteLabel.textContent = muted ? 'Mutado' : 'Áudio';
+      }
     }
 
     syncPersistenceUi() {
       const d = this.saveData;
-      if (this.ui.pauseBest) this.ui.pauseBest.textContent = d.bestScore.toLocaleString('pt-BR');
+      const bestFmt = d.bestScore.toLocaleString('pt-BR');
+      if (this.ui.pauseBest) this.ui.pauseBest.textContent = bestFmt;
       if (this.ui.pauseCompleted) this.ui.pauseCompleted.textContent = String(d.completedLevels);
       if (this.ui.pauseLevel) this.ui.pauseLevel.textContent = String(this.levelNumber);
+
+      if (this.ui.menuLevel) this.ui.menuLevel.textContent = String(d.currentLevel);
+      if (this.ui.menuBest) this.ui.menuBest.textContent = bestFmt;
+      if (this.ui.menuCompleted) this.ui.menuCompleted.textContent = String(d.completedLevels);
+      if (this.ui.btnMenuPlay) {
+        this.ui.btnMenuPlay.textContent =
+          d.currentLevel > 1
+            ? `Continuar — Fase ${d.currentLevel}`
+            : 'Jogar — Fase 1';
+      }
     }
 
     syncPowerupButtons() {
@@ -195,6 +211,21 @@
         this.handlePointerDown(sx, sy);
       });
 
+      // Menu Principal & Guia Rápido
+      this.ui.btnMenuPlay.addEventListener('click', () => this.startFromMenu());
+      this.ui.btnMenuHowTo.addEventListener('click', () => {
+        this.ui.overlayHowTo.classList.remove('hidden');
+      });
+      this.ui.btnHowToClose.addEventListener('click', () => {
+        this.ui.overlayHowTo.classList.add('hidden');
+      });
+      this.ui.btnMenuMute.addEventListener('click', () => {
+        const muted = sound.toggleMute();
+        this.saveData.muted = muted;
+        this.persist();
+        this.syncAudioUi();
+      });
+
       // Menu de Pausa
       this.ui.btnPause.addEventListener('click', () => this.setPaused(true));
       this.ui.btnPauseResume.addEventListener('click', () => this.setPaused(false));
@@ -202,6 +233,7 @@
         this.setPaused(false);
         this.loadLevel(this.levelNumber);
       });
+      this.ui.btnPauseMenu.addEventListener('click', () => this.openMainMenu());
       this.ui.btnPauseMute.addEventListener('click', () => {
         const muted = sound.toggleMute();
         this.saveData.muted = muted;
@@ -214,7 +246,7 @@
         this.syncAudioUi();
         this.syncPersistenceUi();
         this.setPaused(false);
-        this.loadLevel(1);
+        this.loadLevel(1, false, true);
         this.showToast('Progresso reiniciado');
       });
 
@@ -248,8 +280,33 @@
       });
     }
 
+    openMainMenu() {
+      if (!this.state) return;
+      this.state.paused = true;
+      this.setVipMode(false);
+      this.ui.overlayPause.classList.add('hidden');
+      this.ui.overlayHowTo.classList.add('hidden');
+      this.syncPersistenceUi();
+      this.ui.overlayMenu.classList.remove('hidden');
+    }
+
+    startFromMenu() {
+      if (!this.state) return;
+      this.ui.overlayMenu.classList.add('hidden');
+      this.ui.overlayHowTo.classList.add('hidden');
+      // Se a fase salva avançou ou estamos na fase atual, inicia o cronômetro limpo agora
+      if (this.levelNumber !== this.saveData.currentLevel) {
+        this.loadLevel(this.saveData.currentLevel, false, false);
+      } else {
+        this.state.paused = false;
+        this.state.startTime = performance.now();
+      }
+      sound.playTapExit();
+    }
+
     setPaused(paused) {
       if (!this.state || this.state.status !== 'playing') return;
+      if (!this.ui.overlayMenu.classList.contains('hidden')) return;
       this.state.paused = paused;
       if (paused) {
         this.ui.pauseTitle.textContent = `Fase ${this.levelNumber}`;
@@ -273,7 +330,7 @@
       }
     }
 
-    loadLevel(levelNumber, saveProgress = true) {
+    loadLevel(levelNumber, saveProgress = true, showMenu = false) {
       this.levelNumber = Math.max(1, Math.floor(levelNumber));
       if (saveProgress) {
         this.saveData.currentLevel = this.levelNumber;
@@ -324,7 +381,7 @@
         impactRings: [],
         drone: null,
         vipMode: false,
-        paused: false,
+        paused: Boolean(showMenu),
         boardCooldown: 0,
         boardCombo: 0,
         boardRoundRobin: 0,
@@ -347,6 +404,8 @@
       this.setVipMode(false);
       this.updateMetricsHud();
       this.syncPowerupButtons();
+      this.ui.overlayMenu.classList.toggle('hidden', !showMenu);
+      this.ui.overlayHowTo.classList.add('hidden');
       this.ui.overlayPause.classList.add('hidden');
       this.ui.overlayWin.classList.add('hidden');
       this.ui.overlayLose.classList.add('hidden');

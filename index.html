@@ -69,6 +69,76 @@
       <!-- Subtle Toast Notification -->
       <div class="toast hidden" id="toast"></div>
 
+      <!-- Overlay: Main Title Menu -->
+      <section class="overlay menu-overlay" id="overlayMenu" role="dialog" aria-modal="true" aria-label="Menu principal">
+        <div class="menu-container">
+          <div class="menu-brand">
+            <div class="menu-emblem" aria-hidden="true">
+              <img src="./icons/icon.svg" alt="" width="76" height="76" />
+            </div>
+            <div class="menu-eyebrow">PUZZLE TÁTICO 2.5D</div>
+            <h1 class="menu-title">LAST CALL</h1>
+            <p class="menu-subtitle">Libere os corredores. Domine o fluxo.</p>
+          </div>
+
+          <div class="menu-stats">
+            <div class="stat-item">
+              <span class="stat-value" id="menuLevel">1</span>
+              <span class="stat-label">Fase Atual</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="menuBest">0</span>
+              <span class="stat-label">Recorde</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="menuCompleted">0</span>
+              <span class="stat-label">Concluídas</span>
+            </div>
+          </div>
+
+          <div class="menu-actions">
+            <button class="btn-primary btn-play" id="btnMenuPlay">Jogar — Fase 1</button>
+            <div class="menu-subactions">
+              <button class="btn-secondary" id="btnMenuHowTo">Como Jogar</button>
+              <button class="btn-secondary btn-sound-toggle" id="btnMenuMute">
+                <svg id="menuIconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <svg id="menuIconSoundOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                <span id="menuMuteLabel">Áudio</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-footer">100% OFFLINE · SEM ANÚNCIOS</div>
+        </div>
+      </section>
+
+      <!-- Overlay: How to Play -->
+      <section class="overlay hidden" id="overlayHowTo" role="dialog" aria-modal="true" aria-label="Como jogar">
+        <div class="modal-card modal-howto">
+          <div class="modal-eyebrow">GUIA RÁPIDO</div>
+          <h2 class="modal-title">Como Jogar</h2>
+          <ul class="howto-list">
+            <li>
+              <span class="howto-bullet">1</span>
+              <span>Toque nos veículos com caminho livre na direção da <strong>seta branca</strong> para enviá-los à doca.</span>
+            </li>
+            <li>
+              <span class="howto-bullet">2</span>
+              <span><strong>Fluxo / Combo:</strong> 4 embarques limpos seguidos recarregam <strong>+1 Carga Tática</strong> (máx. 3) para VIP, Organizar ou Embaralhar. Bater em obstáculo zera o fluxo.</span>
+            </li>
+            <li>
+              <span class="howto-bullet">3</span>
+              <span><strong>Veículos-Chave:</strong> libere e embarque carros com chave dourada para desbloquear vagas extras <strong>+</strong>.</span>
+            </li>
+            <li>
+              <span class="howto-bullet">4</span>
+              <span><strong>Garagens:</strong> empurram novos veículos automaticamente assim que a frente fica livre.</span>
+            </li>
+          </ul>
+          <button class="btn-primary" id="btnHowToClose">Entendi</button>
+        </div>
+      </section>
+
       <!-- Overlay: Pause Menu -->
       <section class="overlay hidden" id="overlayPause" role="dialog" aria-modal="true">
         <div class="modal-card">
@@ -96,6 +166,7 @@
               <span id="muteLabel">Áudio: Ligado</span>
             </button>
             <button class="btn-secondary" id="btnPauseRestart">Reiniciar Fase</button>
+            <button class="btn-secondary" id="btnPauseMenu">Menu Principal</button>
             <button class="btn-ghost" id="btnPauseReset">Resetar Progresso</button>
           </div>
         </div>
