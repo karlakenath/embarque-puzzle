@@ -72,26 +72,130 @@
       <!-- Overlay: Main Title Menu -->
       <section class="overlay menu-overlay" id="overlayMenu" role="dialog" aria-modal="true" aria-label="Menu principal">
         <div class="menu-container">
+          <div class="menu-status-chip">
+            <span class="status-live-dot"></span>
+            <span>TERMINAL ABERTO · EMBARQUE IMEDIATO</span>
+          </div>
+
           <div class="menu-brand">
-            <div class="menu-emblem" aria-hidden="true">
-              <img src="./icons/icon.svg" alt="" width="76" height="76" />
-            </div>
-            <div class="menu-eyebrow">PUZZLE TÁTICO 2.5D</div>
-            <h1 class="menu-title">LAST CALL</h1>
-            <p class="menu-subtitle">Libere os corredores. Domine o fluxo.</p>
+            <h1 class="menu-title">LAST <span class="title-accent">CALL</span></h1>
+            <p class="menu-subtitle">Desbloqueie o pátio. Domine o ritmo do embarque.</p>
+          </div>
+
+          <!-- Animated 2.5D Playful Adult Diorama Cover -->
+          <div class="menu-diorama" aria-hidden="true">
+            <svg class="diorama-svg" viewBox="0 0 320 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="dioBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#222836"/>
+                  <stop offset="100%" stop-color="#151922"/>
+                </linearGradient>
+                <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F6DA7B"/>
+                  <stop offset="100%" stop-color="#C49A2B"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Asphalt Base & Subtle Architectural Grid -->
+              <rect width="320" height="156" rx="18" fill="url(#dioBg)"/>
+              <g stroke="rgba(255,255,255,0.045)" stroke-width="1">
+                <line x1="40" y1="0" x2="40" y2="156"/>
+                <line x1="80" y1="0" x2="80" y2="156"/>
+                <line x1="120" y1="0" x2="120" y2="156"/>
+                <line x1="160" y1="0" x2="160" y2="156"/>
+                <line x1="200" y1="0" x2="200" y2="156"/>
+                <line x1="240" y1="0" x2="240" y2="156"/>
+                <line x1="280" y1="0" x2="280" y2="156"/>
+                <line x1="0" y1="40" x2="320" y2="40"/>
+                <line x1="0" y1="80" x2="320" y2="80"/>
+                <line x1="0" y1="120" x2="320" y2="120"/>
+              </g>
+
+              <!-- Curved Boarding Track at Top -->
+              <path d="M 30 34 Q 160 10 290 34" stroke="#2C3342" stroke-width="18" stroke-linecap="round"/>
+              <path d="M 30 34 Q 160 10 290 34" stroke="#1A1F29" stroke-width="13" stroke-linecap="round"/>
+              <path d="M 30 34 Q 160 10 290 34" stroke="rgba(255,255,255,0.09)" stroke-width="1.2" stroke-dasharray="4 6" stroke-linecap="round"/>
+
+              <!-- Stylized 2.5D Queue Passengers (Gentle Bounce) -->
+              <g class="dio-pass-group">
+                <circle cx="88" cy="24" r="5" fill="#E65363"/><circle cx="88" cy="21" r="2.6" fill="#F48A95"/>
+                <circle cx="104" cy="22" r="5" fill="#E65363"/><circle cx="104" cy="19" r="2.6" fill="#F48A95"/>
+                <circle cx="122" cy="20" r="5" fill="#30BECC"/><circle cx="122" cy="17" r="2.6" fill="#7CE3EC"/>
+                <circle cx="140" cy="19" r="5" fill="#30BECC"/><circle cx="140" cy="16" r="2.6" fill="#7CE3EC"/>
+                <circle cx="158" cy="19" r="5" fill="#F0C240"/><circle cx="158" cy="16" r="2.6" fill="#F9DB82"/>
+                <circle cx="176" cy="20" r="5" fill="#F0C240"/><circle cx="176" cy="17" r="2.6" fill="#F9DB82"/>
+                <circle cx="194" cy="21" r="5" fill="#9D69E6"/><circle cx="194" cy="18" r="2.6" fill="#C49FF5"/>
+                <circle cx="212" cy="23" r="5" fill="#40BA7D"/><circle cx="212" cy="20" r="2.6" fill="#7EDBAE"/>
+              </g>
+
+              <!-- Animated Red Bus Gliding Right -->
+              <g class="dio-bus">
+                <rect x="46" y="72" width="96" height="34" rx="10" fill="rgba(0,0,0,0.34)"/>
+                <rect x="42" y="66" width="96" height="34" rx="10" fill="#A82E3D"/>
+                <rect x="42" y="59" width="96" height="34" rx="10" fill="#E04F5F"/>
+                <rect x="118" y="64" width="13" height="24" rx="4" fill="#6E1C26"/>
+                <path d="M 74 73 L 92 73 L 92 67 L 104 76 L 92 85 L 92 79 L 74 79 Z" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Diagonal 45° Cyan Van -->
+              <g class="dio-van" transform="translate(208 86) rotate(-32)">
+                <rect x="-32" y="-12" width="68" height="28" rx="8" fill="rgba(0,0,0,0.32)"/>
+                <rect x="-34" y="-15" width="68" height="28" rx="8" fill="#19818C"/>
+                <rect x="-34" y="-20" width="68" height="28" rx="8" fill="#2BB5C4"/>
+                <rect x="19" y="-16" width="10" height="20" rx="3" fill="#0E5259"/>
+                <path d="M -12 -9 L 2 -9 L 2 -14 L 12 -6 L 2 2 L 2 -3 L -12 -3 Z" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Compact Matte Yellow Car with Golden Key Badge -->
+              <g class="dio-car">
+                <rect x="74" y="114" width="54" height="26" rx="8" fill="rgba(0,0,0,0.32)"/>
+                <rect x="71" y="109" width="54" height="26" rx="8" fill="#B38719"/>
+                <rect x="71" y="104" width="54" height="26" rx="8" fill="#E8B938"/>
+                <rect x="111" y="108" width="9" height="18" rx="3" fill="#75560D"/>
+                <path d="M 88 114 L 99 114 L 99 110 L 107 117 L 99 124 L 99 120 L 88 120 Z" fill="#FFFFFF"/>
+                <!-- Key Medallion -->
+                <circle cx="80" cy="117" r="7.5" fill="#181C24" stroke="#F3D266" stroke-width="1.4"/>
+                <circle cx="77.5" cy="117" r="2.2" stroke="#F3D266" stroke-width="1.3"/>
+                <path d="M 79.8 117 L 84.5 117 M 83 117 L 83 119.5" stroke="#F3D266" stroke-width="1.3" stroke-linecap="round"/>
+              </g>
+
+              <!-- Compact Purple Car Gliding Left -->
+              <g class="dio-car-alt">
+                <rect x="184" y="116" width="52" height="25" rx="8" fill="rgba(0,0,0,0.3)"/>
+                <rect x="181" y="111" width="52" height="25" rx="8" fill="#693BA8"/>
+                <rect x="181" y="106" width="52" height="25" rx="8" fill="#9661E0"/>
+                <rect x="186" y="110" width="9" height="17" rx="3" fill="#432370"/>
+                <path d="M 218 116 L 207 116 L 207 112 L 199 118.5 L 207 125 L 207 121 L 218 121 Z" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Floating VIP Drone Accent -->
+              <g class="dio-drone">
+                <ellipse cx="272" cy="108" rx="12" ry="5" fill="rgba(0,0,0,0.28)"/>
+                <g transform="translate(268 72)">
+                  <line x1="-11" y1="-11" x2="11" y2="11" stroke="#464E60" stroke-width="2.4" stroke-linecap="round"/>
+                  <line x1="11" y1="-11" x2="-11" y2="11" stroke="#464E60" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="-11" cy="-11" r="6" fill="rgba(243,210,102,0.18)" stroke="rgba(243,210,102,0.75)" stroke-width="1.2"/>
+                  <circle cx="11" cy="-11" r="6" fill="rgba(243,210,102,0.18)" stroke="rgba(243,210,102,0.75)" stroke-width="1.2"/>
+                  <circle cx="-11" cy="11" r="6" fill="rgba(243,210,102,0.18)" stroke="rgba(243,210,102,0.75)" stroke-width="1.2"/>
+                  <circle cx="11" cy="11" r="6" fill="rgba(243,210,102,0.18)" stroke="rgba(243,210,102,0.75)" stroke-width="1.2"/>
+                  <circle cx="0" cy="0" r="6.5" fill="#232833" stroke="url(#goldGrad)" stroke-width="1.8"/>
+                  <circle cx="0" cy="0" r="2.2" fill="#F3D266"/>
+                </g>
+              </g>
+            </svg>
           </div>
 
           <div class="menu-stats">
             <div class="stat-item">
-              <span class="stat-value" id="menuLevel">1</span>
+              <span class="stat-value stat-emerald" id="menuLevel">1</span>
               <span class="stat-label">Fase Atual</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value" id="menuBest">0</span>
+              <span class="stat-value stat-gold" id="menuBest">0</span>
               <span class="stat-label">Recorde</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value" id="menuCompleted">0</span>
+              <span class="stat-value stat-cyan" id="menuCompleted">0</span>
               <span class="stat-label">Concluídas</span>
             </div>
           </div>
@@ -113,7 +217,7 @@
       </section>
 
       <!-- Overlay: How to Play -->
-      <section class="overlay hidden" id="overlayHowTo" role="dialog" aria-modal="true" aria-label="Como jogar">
+      <section class="overlay overlay-howto hidden" id="overlayHowTo" role="dialog" aria-modal="true" aria-label="Como jogar">
         <div class="modal-card modal-howto">
           <div class="modal-eyebrow">GUIA RÁPIDO</div>
           <h2 class="modal-title">Como Jogar</h2>

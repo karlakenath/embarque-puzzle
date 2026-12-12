@@ -214,10 +214,17 @@
       // Menu Principal & Guia Rápido
       this.ui.btnMenuPlay.addEventListener('click', () => this.startFromMenu());
       this.ui.btnMenuHowTo.addEventListener('click', () => {
+        sound.playTapExit();
         this.ui.overlayHowTo.classList.remove('hidden');
       });
       this.ui.btnHowToClose.addEventListener('click', () => {
+        sound.playTapExit();
         this.ui.overlayHowTo.classList.add('hidden');
+      });
+      this.ui.overlayHowTo.addEventListener('click', (e) => {
+        if (e.target === this.ui.overlayHowTo) {
+          this.ui.overlayHowTo.classList.add('hidden');
+        }
       });
       this.ui.btnMenuMute.addEventListener('click', () => {
         const muted = sound.toggleMute();
