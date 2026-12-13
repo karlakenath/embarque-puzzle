@@ -192,7 +192,7 @@
         this.syncPowerupButtons();
         return true;
       }
-      this.showToast('Sem cargas — faça 8 embarques limpos seguidos para recarregar');
+      this.showToast('Sem cargas — faça 5 embarques limpos seguidos para recarregar');
       sound.playBlocked();
       return false;
     }
@@ -493,7 +493,7 @@
         return;
       }
       if (!this.canAffordPowerup()) {
-        this.showToast('Sem cargas — faça 8 embarques limpos seguidos para recarregar');
+        this.showToast('Sem cargas — faça 5 embarques limpos seguidos para recarregar');
         sound.playBlocked();
         return;
       }
